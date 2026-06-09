@@ -50,9 +50,19 @@ app/src/main/java/com/eteria/gateway/
 
 ## Presets
 
-- **Bandas cerebrales**: Delta (2 Hz), Theta (6 Hz), Alfa (10 Hz), Beta (18 Hz), Gamma (40 Hz)
-- **Resonancia terrestre**: Schumann (7.83 Hz)
-- **Estados Gateway** (experimentales): Focus 10, Focus 12, Focus 15/21 (portadora 2877.3 Hz)
+- **Bandas cerebrales**: Delta profundo (1 Hz), Delta (2 Hz), Delta-Theta (3.5 Hz),
+  Theta bajo/medio/alto (4.5–7 Hz), Alfa bajo (8 Hz), Alfa (10 Hz), SMR (12.5 Hz),
+  Beta bajo/medio/alto (15–25 Hz), Gamma (40 Hz), Gamma alto (50 Hz)
+- **Resonancia terrestre**: Schumann (7.83 Hz) y armónicos (14.3 / 20.8 / 27.3 / 33.8 Hz), OM (136.1 Hz)
+- **Frecuencias Solfeggio**: 174, 285, 396, 417, 528, 639, 741, 852, 963 Hz
+- **Chakras**: afinación planetaria/OM de los 7 chakras (raíz → corona)
+- **Estados Gateway** (experimentales): Focus 10, 12, 15/21 (portadora 2877.3 Hz), 21, 23, 24-26, 27
+- **Paranormal y psíquico** (experimentales): sueños lúcidos, proyección astral,
+  visión remota, telepatía, intuición, tercer ojo/pineal, kundalini, manifestación,
+  yo superior, regresión / vidas pasadas
+
+Las categorías Solfeggio, Chakras, Gateway y Paranormal muestran un aviso explícito
+de que sus efectos **no tienen validación científica**.
 
 ## Encuadre honesto
 

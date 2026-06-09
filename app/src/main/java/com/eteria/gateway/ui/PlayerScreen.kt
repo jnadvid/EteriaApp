@@ -55,6 +55,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.eteria.gateway.PlayerViewModel
 import com.eteria.gateway.audio.AudioEngine
 import com.eteria.gateway.data.Preset
+import com.eteria.gateway.data.PresetCategory
 import com.eteria.gateway.data.PresetRepository
 import java.util.Locale
 
@@ -307,8 +308,10 @@ fun PlayerScreen(
                 )
             }
 
-            if (preset.isGatewayExperimental) {
-                NoteCard(icon = true, title = "Aviso Gateway", body = PresetRepository.GATEWAY_WARNING)
+            PresetRepository.warningFor(preset)?.let { warning ->
+                val title = if (preset.category == PresetCategory.GATEWAY)
+                    "Aviso Gateway" else "Aviso: sin validación científica"
+                NoteCard(icon = true, title = title, body = warning)
             }
 
             Spacer(Modifier.height(8.dp))

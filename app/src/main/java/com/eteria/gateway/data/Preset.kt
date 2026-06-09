@@ -6,7 +6,10 @@ import com.eteria.gateway.audio.AudioEngine
 enum class PresetCategory(val displayName: String) {
     BRAINWAVE("Bandas cerebrales"),
     EARTH("Resonancia terrestre"),
-    GATEWAY("Estados Gateway")
+    SOLFEGGIO("Frecuencias Solfeggio"),
+    CHAKRA("Chakras"),
+    GATEWAY("Estados Gateway"),
+    PARANORMAL("Paranormal y psíquico")
 }
 
 /**

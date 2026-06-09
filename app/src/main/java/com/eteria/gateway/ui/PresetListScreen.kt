@@ -46,7 +46,10 @@ fun PresetListScreen(
     val orderedCategories = listOf(
         PresetCategory.BRAINWAVE,
         PresetCategory.EARTH,
-        PresetCategory.GATEWAY
+        PresetCategory.SOLFEGGIO,
+        PresetCategory.CHAKRA,
+        PresetCategory.GATEWAY,
+        PresetCategory.PARANORMAL
     )
 
     Scaffold(
