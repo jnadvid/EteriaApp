@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Eteria Sync</string>
+    <string name="notification_channel_name">Reproducción de sesión</string>
+    <string name="notification_channel_desc">Controles de la sesión de audio en curso</string>
+</resources>
