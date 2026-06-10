@@ -41,8 +41,8 @@ object PlaybackController {
         masterVolume: Float = 0.7f,
         noiseType: AudioEngine.NoiseType = AudioEngine.NoiseType.NONE,
         noiseVolume: Float = 0.3f,
-        oceanEnabled: Boolean = false,
-        oceanVolume: Float = 0.3f,
+        ambientType: AudioEngine.AmbientType = AudioEngine.AmbientType.NONE,
+        ambientVolume: Float = 0.3f,
         durationMs: Long = 0L
     ) {
         engine.release()
@@ -53,8 +53,8 @@ object PlaybackController {
         engine.masterVolume = masterVolume
         engine.noiseType = noiseType
         engine.noiseVolume = noiseVolume
-        engine.oceanEnabled = oceanEnabled
-        engine.oceanVolume = oceanVolume
+        engine.ambientType = ambientType
+        engine.ambientVolume = ambientVolume
         engine.durationMs = durationMs
 
         _state.value = PlaybackState(
@@ -65,8 +65,8 @@ object PlaybackController {
             masterVolume = masterVolume,
             noiseType = noiseType,
             noiseVolume = noiseVolume,
-            oceanEnabled = oceanEnabled,
-            oceanVolume = oceanVolume,
+            ambientType = ambientType,
+            ambientVolume = ambientVolume,
             elapsedMs = 0L,
             totalMs = durationMs
         )
@@ -113,14 +113,14 @@ object PlaybackController {
         _state.update { it.copy(noiseVolume = value) }
     }
 
-    fun setOceanEnabled(enabled: Boolean) {
-        engine.oceanEnabled = enabled
-        _state.update { it.copy(oceanEnabled = enabled) }
+    fun setAmbientType(type: AudioEngine.AmbientType) {
+        engine.ambientType = type
+        _state.update { it.copy(ambientType = type) }
     }
 
-    fun setOceanVolume(value: Float) {
-        engine.oceanVolume = value
-        _state.update { it.copy(oceanVolume = value) }
+    fun setAmbientVolume(value: Float) {
+        engine.ambientVolume = value
+        _state.update { it.copy(ambientVolume = value) }
     }
 
     private fun startService(context: Context) {

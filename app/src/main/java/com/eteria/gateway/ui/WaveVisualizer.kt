@@ -10,6 +10,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -66,7 +67,15 @@ fun WaveVisualizer(
                 val y = midY + baseAmp * sin(cycles * 2f * PI.toFloat() * t + phase + phaseShift)
                 if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
             }
-            drawPath(path, color = color, style = Stroke(width = 4f))
+            // Halo suave bajo el trazo principal para dar profundidad sin estridencia.
+            drawPath(path, color = color.copy(alpha = color.alpha * 0.25f), style = Stroke(width = 12f))
+            drawPath(
+                path,
+                brush = Brush.horizontalGradient(
+                    listOf(color.copy(alpha = color.alpha * 0.4f), color, color.copy(alpha = color.alpha * 0.4f))
+                ),
+                style = Stroke(width = 4f)
+            )
         }
 
         val activityFactor = if (active) 1f else 0.35f

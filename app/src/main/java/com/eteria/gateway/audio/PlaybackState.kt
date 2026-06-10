@@ -14,8 +14,8 @@ data class PlaybackState(
     val masterVolume: Float = 0.7f,
     val noiseType: AudioEngine.NoiseType = AudioEngine.NoiseType.NONE,
     val noiseVolume: Float = 0.3f,
-    val oceanEnabled: Boolean = false,
-    val oceanVolume: Float = 0.3f,
+    val ambientType: AudioEngine.AmbientType = AudioEngine.AmbientType.NONE,
+    val ambientVolume: Float = 0.3f,
     val elapsedMs: Long = 0L,
     val totalMs: Long = 0L
 ) {

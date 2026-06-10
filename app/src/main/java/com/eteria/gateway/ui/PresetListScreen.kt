@@ -9,12 +9,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -29,6 +31,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.eteria.gateway.data.Preset
@@ -43,61 +46,50 @@ fun PresetListScreen(
     onInfoClick: () -> Unit
 ) {
     val grouped = PresetRepository.byCategory()
-    val orderedCategories = listOf(
-        PresetCategory.BRAINWAVE,
-        PresetCategory.EARTH,
-        PresetCategory.SOLFEGGIO,
-        PresetCategory.CHAKRA,
-        PresetCategory.GATEWAY,
-        PresetCategory.PARANORMAL
-    )
+    val orderedCategories = PresetCategory.entries
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text("Eteria Sync") },
-                actions = {
-                    IconButton(onClick = onInfoClick) {
-                        Icon(Icons.Default.Info, contentDescription = "Información")
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.background
-                )
-            )
-        }
-    ) { padding ->
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            item {
-                Text(
-                    "Elige un estado. Los presets Gateway son experienciales y no tienen " +
-                        "validación científica de efectos paranormales.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(bottom = 4.dp)
+    GradientBackground {
+        Scaffold(
+            containerColor = Color.Transparent,
+            topBar = {
+                TopAppBar(
+                    title = {
+                        Column {
+                            Text("Eteria Sync", fontWeight = FontWeight.SemiBold)
+                            Text(
+                                "Sincronización auditiva",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    },
+                    actions = {
+                        IconButton(onClick = onInfoClick) {
+                            Icon(Icons.Outlined.Info, contentDescription = "Información")
+                        }
+                    },
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = Color.Transparent
+                    )
                 )
             }
-
-            orderedCategories.forEach { category ->
-                val presets = grouped[category].orEmpty()
-                if (presets.isNotEmpty()) {
-                    item(key = "header_${category.name}") {
-                        Text(
-                            category.displayName,
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.secondary,
-                            modifier = Modifier.padding(top = 8.dp)
-                        )
-                    }
-                    items(presets, key = { it.id }) { preset ->
-                        PresetCard(preset = preset, onClick = { onPresetClick(preset) })
+        ) { padding ->
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(padding),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                orderedCategories.forEach { category ->
+                    val presets = grouped[category].orEmpty()
+                    if (presets.isNotEmpty()) {
+                        item(key = "header_${category.name}") {
+                            CategoryHeader(category)
+                        }
+                        items(presets, key = { it.id }) { preset ->
+                            PresetCard(preset = preset, onClick = { onPresetClick(preset) })
+                        }
                     }
                 }
             }
@@ -106,35 +98,72 @@ fun PresetListScreen(
 }
 
 @Composable
+private fun CategoryHeader(category: PresetCategory) {
+    val style = category.style()
+    Row(
+        modifier = Modifier.padding(top = 18.dp, bottom = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Icon(
+            style.icon,
+            contentDescription = null,
+            tint = style.accent,
+            modifier = Modifier.size(22.dp)
+        )
+        Column {
+            Text(
+                category.displayName,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = style.accent
+            )
+            Text(
+                category.tagline,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+}
+
+@Composable
 private fun PresetCard(preset: Preset, onClick: () -> Unit) {
+    val accent = preset.category.style().accent
     Card(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick),
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f)
+        )
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp),
+                .padding(horizontal = 16.dp, vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            FrequencyBadge(beatHz = preset.beatHz)
-            Column(modifier = Modifier.padding(start = 16.dp).weight(1f)) {
+            FrequencyBadge(beatHz = preset.beatHz, accent = accent)
+            Column(
+                modifier = Modifier
+                    .padding(start = 16.dp)
+                    .weight(1f)
+            ) {
                 Text(
                     preset.name,
                     style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.SemiBold
                 )
                 Text(
-                    "${preset.band} · portadora ${formatHz(preset.carrierHz)}",
+                    preset.band,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 if (preset.isGatewayExperimental) {
                     Text(
-                        "Experimental",
+                        "Experimental · sin validación científica",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.tertiary
                     )
@@ -150,17 +179,22 @@ private fun PresetCard(preset: Preset, onClick: () -> Unit) {
 }
 
 @Composable
-private fun FrequencyBadge(beatHz: Double) {
+private fun FrequencyBadge(beatHz: Double, accent: Color) {
     Surface(
         shape = RoundedCornerShape(12.dp),
-        color = MaterialTheme.colorScheme.primary
+        color = accent.copy(alpha = 0.16f)
     ) {
-        Box(modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
+        Box(
+            modifier = Modifier
+                .widthIn(min = 64.dp)
+                .padding(horizontal = 10.dp, vertical = 10.dp),
+            contentAlignment = Alignment.Center
+        ) {
             Text(
                 formatHz(beatHz),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onPrimary
+                color = accent
             )
         }
     }

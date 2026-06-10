@@ -48,21 +48,32 @@ app/src/main/java/com/eteria/gateway/
   PlayerViewModel.kt
 ```
 
-## Presets
+## Catálogo (73 presets)
 
-- **Bandas cerebrales**: Delta profundo (1 Hz), Delta (2 Hz), Delta-Theta (3.5 Hz),
-  Theta bajo/medio/alto (4.5–7 Hz), Alfa bajo (8 Hz), Alfa (10 Hz), SMR (12.5 Hz),
-  Beta bajo/medio/alto (15–25 Hz), Gamma (40 Hz), Gamma alto (50 Hz)
-- **Resonancia terrestre**: Schumann (7.83 Hz) y armónicos (14.3 / 20.8 / 27.3 / 33.8 Hz), OM (136.1 Hz)
-- **Frecuencias Solfeggio**: 174, 285, 396, 417, 528, 639, 741, 852, 963 Hz
-- **Chakras**: afinación planetaria/OM de los 7 chakras (raíz → corona)
-- **Estados Gateway** (experimentales): Focus 10, 12, 15/21 (portadora 2877.3 Hz), 21, 23, 24-26, 27
-- **Paranormal y psíquico** (experimentales): sueños lúcidos, proyección astral,
+- **Sesiones** (20): programas listos para usar con duración, capa de ruido y
+  ambiente precargados — dormir, siesta, calma exprés, estudio, trabajo profundo,
+  meditación, creatividad, lectura, recuperación, lluvia nocturna, hoguera, noche
+  en el campo, arroyo, viento, latido de calma, viaje chamánico, sueño lúcido,
+  Focus 10 completa, etc.
+- **Bandas cerebrales** (14): Delta profundo (1 Hz) → Gamma alto (50 Hz), con
+  sub-bandas (delta-theta, SMR, beta bajo/alto…)
+- **Resonancia terrestre** (6): Schumann (7.83 Hz) y armónicos (14.3 / 20.8 / 27.3 / 33.8 Hz), OM (136.1 Hz)
+- **Frecuencias Solfeggio** (9): 174 → 963 Hz
+- **Chakras** (7): afinación planetaria/OM de raíz a corona
+- **Estados Gateway** (7, experimentales): Focus 10, 12, 15/21 (portadora 2877.3 Hz), 21, 23, 24-26, 27
+- **Paranormal y psíquico** (10, experimentales): sueños lúcidos, proyección astral,
   visión remota, telepatía, intuición, tercer ojo/pineal, kundalini, manifestación,
   yo superior, regresión / vidas pasadas
 
 Las categorías Solfeggio, Chakras, Gateway y Paranormal muestran un aviso explícito
 de que sus efectos **no tienen validación científica**.
+
+## Sonidos ambientales sintetizados
+
+Además del ruido rosa y marrón, la capa ambiental ofrece ocho lechos generados
+por software (sin archivos de audio): oleaje, lluvia con gotas individuales,
+viento con ráfagas, arroyo con borboteo, hoguera con chasquidos, noche con
+grillos y latido cardíaco en reposo (~57 ppm).
 
 ## Encuadre honesto
 

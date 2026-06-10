@@ -35,6 +35,9 @@ class AudioEngine {
     enum class Mode { BINAURAL, ISOCHRONIC }
     enum class NoiseType { NONE, PINK, BROWN }
 
+    /** Lechos de sonido ambiental sintetizados (ver [NoiseGenerator]). */
+    enum class AmbientType { NONE, OCEAN, RAIN, WIND, STREAM, FIRE, NIGHT, HEARTBEAT }
+
     enum class State { STOPPED, FADING_IN, SUSTAIN, FADING_OUT }
 
     // --- Parámetros configurables (pueden cambiarse en caliente) ---
@@ -50,10 +53,10 @@ class AudioEngine {
     /** Volumen de la capa de ruido 0..1, relativo al maestro. */
     @Volatile var noiseVolume: Float = 0.3f
 
-    @Volatile var oceanEnabled: Boolean = false
+    @Volatile var ambientType: AmbientType = AmbientType.NONE
 
-    /** Volumen de la capa de oleaje 0..1, relativo al maestro. */
-    @Volatile var oceanVolume: Float = 0.3f
+    /** Volumen de la capa ambiental 0..1, relativo al maestro. */
+    @Volatile var ambientVolume: Float = 0.3f
 
     @Volatile var fadeInSeconds: Double = 4.0
     @Volatile var fadeOutSeconds: Double = 4.0
@@ -278,11 +281,20 @@ class AudioEngine {
                     right += n
                 }
 
-                // ----- Capa de oleaje -----
-                if (oceanEnabled && oceanVolume > 0f) {
-                    val o = noiseGen.nextOcean(SAMPLE_RATE).toDouble() * oceanVolume
-                    left += o
-                    right += o
+                // ----- Capa ambiental -----
+                if (ambientType != AmbientType.NONE && ambientVolume > 0f) {
+                    val a = when (ambientType) {
+                        AmbientType.OCEAN -> noiseGen.nextOcean(SAMPLE_RATE)
+                        AmbientType.RAIN -> noiseGen.nextRain(SAMPLE_RATE)
+                        AmbientType.WIND -> noiseGen.nextWind(SAMPLE_RATE)
+                        AmbientType.STREAM -> noiseGen.nextStream(SAMPLE_RATE)
+                        AmbientType.FIRE -> noiseGen.nextFire(SAMPLE_RATE)
+                        AmbientType.NIGHT -> noiseGen.nextNight(SAMPLE_RATE)
+                        AmbientType.HEARTBEAT -> noiseGen.nextHeartbeat(SAMPLE_RATE)
+                        AmbientType.NONE -> 0f
+                    }.toDouble() * ambientVolume
+                    left += a
+                    right += a
                 }
 
                 // Mezcla, ganancia y conversión a 16 bits con recorte suave.

@@ -31,8 +31,8 @@ class PlayerViewModel(app: Application) : AndroidViewModel(app) {
         masterVolume: Float,
         noiseType: AudioEngine.NoiseType,
         noiseVolume: Float,
-        oceanEnabled: Boolean,
-        oceanVolume: Float
+        ambientType: AudioEngine.AmbientType,
+        ambientVolume: Float
     ) {
         PlaybackController.start(
             context = getApplication(),
@@ -41,8 +41,8 @@ class PlayerViewModel(app: Application) : AndroidViewModel(app) {
             masterVolume = masterVolume,
             noiseType = noiseType,
             noiseVolume = noiseVolume,
-            oceanEnabled = oceanEnabled,
-            oceanVolume = oceanVolume,
+            ambientType = ambientType,
+            ambientVolume = ambientVolume,
             durationMs = selectedDurationMinutes.toLong() * 60_000L
         )
     }
@@ -59,7 +59,7 @@ class PlayerViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setNoiseVolume(value: Float) = PlaybackController.setNoiseVolume(value)
 
-    fun setOceanEnabled(enabled: Boolean) = PlaybackController.setOceanEnabled(enabled)
+    fun setAmbientType(type: AudioEngine.AmbientType) = PlaybackController.setAmbientType(type)
 
-    fun setOceanVolume(value: Float) = PlaybackController.setOceanVolume(value)
+    fun setAmbientVolume(value: Float) = PlaybackController.setAmbientVolume(value)
 }
